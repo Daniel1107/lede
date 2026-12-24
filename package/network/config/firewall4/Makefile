@@ -5,7 +5,9 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=firewall4
-PKG_RELEASE:=7
+
+PKG_PREPARED_DEPENDS += CONFIG_TARGET_zte
+PKG_RELEASE:=$(if $(CONFIG_TARGET_zte),9,7)
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL=$(PROJECT_GIT)/project/firewall4.git
@@ -16,6 +18,11 @@ PKG_MAINTAINER:=Jo-Philipp Wich <jo@mein.io>
 PKG_LICENSE:=ISC
 
 include $(INCLUDE_DIR)/package.mk
+
+define Build/Patch
+	$(call Build/Patch/Default)
+	$(if $(CONFIG_TARGET_zte),$(call PatchDir,$(PKG_BUILD_DIR),$(CURDIR)/patches-zte,zte/))
+endef
 
 define Package/firewall4
   SECTION:=net

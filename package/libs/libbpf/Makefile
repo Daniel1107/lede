@@ -9,7 +9,9 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libbpf
 PKG_VERSION:=1.7.0
-PKG_RELEASE:=1
+
+PKG_PREPARED_DEPENDS += CONFIG_TARGET_zte
+PKG_RELEASE:=$(if $(CONFIG_TARGET_zte),2,1)
 
 PKG_SOURCE_URL:=https://github.com/libbpf/libbpf
 PKG_MIRROR_HASH:=c5ffaa91d22172cffb75439919876c1db8a75a82c5a2b8182db34f8867b8cab5
@@ -26,6 +28,11 @@ PKG_INSTALL:=1
 
 include $(INCLUDE_DIR)/package.mk
 include $(INCLUDE_DIR)/nls.mk
+
+define Build/Patch
+	$(call Build/Patch/Default)
+	$(if $(CONFIG_TARGET_zte),$(call PatchDir,$(PKG_BUILD_DIR),$(CURDIR)/patches-zte,zte/))
+endef
 
 define Package/libbpf
   SECTION:=libs
