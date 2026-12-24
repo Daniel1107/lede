@@ -201,8 +201,8 @@ jobs:
           find dl -size -1024c -exec rm -f {} \;
           make download -j8 || true
 
-      - name: Compile（j1 V=s 兜底出可读报错）
-        run: make -j$(nproc) || make -j1 V=s
+      - name: Compile（j4 直接多线程）
+        run: make -j4
 
       - name: Upload .config（menuconfig 手配结果留档，用于回写种子）
         if: always()
